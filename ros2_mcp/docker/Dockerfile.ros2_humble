@@ -1,0 +1,19 @@
+FROM ros:humble-ros-base
+WORKDIR /opt/lastcheck
+RUN apt-get update && apt-get install -y --no-install-recommends python3-pip ros-humble-common-interfaces \
+    && rm -rf /var/lib/apt/lists/*
+COPY pyproject.toml ./
+COPY lastcheck ./lastcheck
+COPY launch ./launch
+RUN python3 -m pip install --no-cache-dir .
+
+# From ros2_mcp: docker build -f docker/Dockerfile.ros2_humble -t lastcheck .
+# Mount a Humble aimdk_msgs install tree built for /overlay, and approved
+# /baselines/<model>/<checkpoint_id>.jpg files with centered subjects.
+# Requires surveyed clear segments, a biped start, /lastcheck/odom (nav_msgs/Odometry
+# in apartment coordinates) and /lastcheck/tof (sensor_msgs/Range in metres).
+# docker run --rm --net=host -v "$PWD/install:/overlay:ro" -v "$PWD/baselines:/baselines:ro" \
+#   lastcheck ros2 launch /opt/lastcheck/launch/lastcheck_bringup.launch.py robot_model:=T1_PRO
+# For stdio use -i and the default command, or override --model for Q1_EXPLORER.
+ENTRYPOINT ["/ros_entrypoint.sh", "bash", "-ec", "source /overlay/setup.bash; exec \"$@\"", "--"]
+CMD ["python3", "-m", "lastcheck.bringup", "--model", "T1_PRO", "--baselines", "/baselines"]
