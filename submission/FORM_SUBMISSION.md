@@ -27,7 +27,7 @@
 
 ---
 
-## 二、字段一：`作品说明文档`（对应表单 `work_field_作品说明文档`，10 张图文/动图穿插）
+## 二、字段一：`作品说明文档`（对应表单 `work_field_作品说明文档`，11 张图文/动图穿插）
 
 ```text
 一、锁门后回头犯嘀咕，现有方案差在哪？
@@ -122,7 +122,7 @@
 
 1. **封面图**：`workspace/submission/assets/cover_1600x690.png`（已上传）
 2. **演示视频链接**：`https://www.bilibili.com/video/BV1EVCQzqEKG`（已填报）
-3. **字段一内嵌图文与动图（共 10 项）**：
+3. **字段一内嵌图文与动图（共 11 项）**：
    - 插图 1：`assets/dual_height_patrol.jpg`
    - 插图 2：`assets/sim_kitchen_diff.jpg`
    - 插动图 1：`assets/gif1_dual_height_patrol.gif`（0.93 MB）
