@@ -7,8 +7,7 @@
 
 **临门一巡（LastCheck）**把这个问题收口成一件事：出门前或睡前按一次指令，机器人按固定路线绕屋巡查 4 处高频隐患点，每到一处先彻底刹停、等机身稳定后再拍 1080p 单帧原图，与用户首日确认的安全基线图做本地比对，最后发出一份带对照图和红框的复核回执。
 
-**在线 3D 交互复核台**：[`https://lastcheck.thecode.blog`](https://lastcheck.thecode.blog)  
-**演示视频（B 站）**：[`https://www.bilibili.com/video/BV1EVCQzqEKG`](https://www.bilibili.com/video/BV1EVCQzqEKG)（免登录、纯前端本地运行，可自由注入隐患、切换 T1 Pro / Q1 机型并展开右侧工程抽屉查看 ROS2 报文与运动曲线）
+**在线 3D 交互复核台**：[`https://lastcheck.thecode.blog`](https://lastcheck.thecode.blog)（免登录、纯前端本地运行，可自由注入隐患、切换 T1 Pro / Q1 机型并展开右侧工程抽屉查看 ROS2 报文与运动曲线）
 
 ![临门一巡双高度全屋安全复核场景](submission/assets/cover_1600x690.jpg)
 
@@ -83,7 +82,7 @@
 ## 仓库结构与一键复现
 
 ```text
-lastcheck-primebot/
+workspace/
 ├── ros2_mcp/
 │   ├── lastcheck/
 │   │   ├── aimdk_schema.py       # 官方 qyro-t1-sdk / qyro-q1-sdk 话题、服务与枚举定义
@@ -106,6 +105,7 @@ lastcheck-primebot/
 ### 1. 复现后端测试、1080p 视觉基准与 MCP 协议
 
 ```bash
+cd workspace
 bash scripts/verify_all.sh
 ```
 
@@ -114,7 +114,7 @@ bash scripts/verify_all.sh
 ### 2. 本地启动 3D 交互复核台
 
 ```bash
-cd web
+cd workspace/web
 pnpm install
 pnpm test
 pnpm dev
